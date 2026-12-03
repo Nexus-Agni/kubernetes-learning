@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginix-rs
+  labels:
+    env: test
+  namespace: wayne
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx-app
+      env: test
+  template:
+    metadata:
+      name: nginx-pod-test
+      labels:
+        app: nginx-app
+        env: test
+    spec:
+      containers:
+      - name: nginix-container
+        image: nginx:latest
+        resources:
+          requests:
+            memory: "50Mi"
+            cpu: 200m
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+          - containerPort: 80
+
+
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: busybox-rs
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: busybox
+  template:
+    metadata:
+      labels:
+        app: busybox
+    spec:
+      containers:
+        - name: busybox
+          image: busybox
+          command:
+            - sh
+            - -c
+            - mkdir -p /www && echo 'Hello from BusyBox' > /www/index.html && exec httpd -f -p 8080 -h /www
+          ports:
+            - containerPort: 8080
+
+

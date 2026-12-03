@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: ns-1
+  name: deploy-ns1
+  labels:
+    env: test
+    tier: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: v1
+      env: test
+  template:
+    metadata:
+      name: nginx-pod-test
+      labels:
+        app: v1
+        env: test
+    spec:
+      containers:
+      - name: nginix
+        image: nginx:latest
+        resources:
+          requests:
+            memory: "50Mi"
+            cpu: 100m
+          limits:
+            memory: "100Mi"
+            cpu: "150m"
+        ports:
+          - containerPort: 80
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: ns-2
+  name: deploy-ns2
+  labels:
+    env: test
+    tier: backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: v1
+      env: test
+  template:
+    metadata:
+      name: nginx-pod-test
+      labels:
+        app: v1
+        env: test
+    spec:
+      containers:
+      - name: nginix
+        image: nginx:latest
+        resources:
+          requests:
+            memory: "50Mi"
+            cpu: 100m
+          limits:
+            memory: "100Mi"
+            cpu: "150m"
+        ports:
+          - containerPort: 80
